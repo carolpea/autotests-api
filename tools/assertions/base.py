@@ -1,4 +1,5 @@
-from typing import Any, Sized
+from collections.abc import Sized
+from typing import Any
 
 
 def assert_status_code(actual: int, expected: int):
@@ -10,9 +11,9 @@ def assert_status_code(actual: int, expected: int):
     :raises AssertionError: Если статус-коды не совпадают.
     """
     assert actual == expected, (
-        f'Incorrect response status code. '
-        f'Expected status code: {expected}. '
-        f'Actual status code: {actual}'
+        f"Incorrect response status code. "
+        f"Expected status code: {expected}. "
+        f"Actual status code: {actual}"
     )
 
 
@@ -27,9 +28,10 @@ def assert_equal(actual: Any, expected: Any, name: str):
     """
     assert actual == expected, (
         f'Incorrect value: "{name}". '
-        f'Expected value: {expected}. '
-        f'Actual value: {actual}'
+        f"Expected value: {expected}. "
+        f"Actual value: {actual}"
     )
+
 
 def assert_is_true(actual: Any, name: str):
     """
@@ -40,8 +42,7 @@ def assert_is_true(actual: Any, name: str):
     :raises AssertionError: Если фактическое значение ложно.
     """
     assert actual, (
-        f'Incorrect value: "{name}". '
-        f'Expected true value but got: {actual}'
+        f'Incorrect value: "{name}". ' f"Expected true value but got: {actual}"
     )
 
 
@@ -56,6 +57,6 @@ def assert_length(actual: Sized, expected: Sized, name: str):
     """
     assert len(actual) == len(expected), (
         f'Incorrect object length: "{name}". '
-        f'Expected length: {len(expected)}. '
-        f'Actual length: {len(actual)}'
+        f"Expected length: {len(expected)}. "
+        f"Actual length: {len(actual)}"
     )

@@ -1,13 +1,26 @@
 import httpx
 
-from clients.errors_schema import ValidationErrorResponseSchema, ValidationErrorSchema, InternalErrorResponseSchema
-from clients.files.files_schema import CreateFileResponseSchema, CreateFileRequestSchema, FileSchema, \
-    GetFileResponseSchema
+from clients.errors_schema import (
+    InternalErrorResponseSchema,
+    ValidationErrorResponseSchema,
+    ValidationErrorSchema,
+)
+from clients.files.files_schema import (
+    CreateFileRequestSchema,
+    CreateFileResponseSchema,
+    FileSchema,
+    GetFileResponseSchema,
+)
 from tools.assertions.base import assert_equal
-from tools.assertions.errors import assert_validation_error_response, assert_internal_error_response
+from tools.assertions.errors import (
+    assert_internal_error_response,
+    assert_validation_error_response,
+)
 
 
-def assert_create_file_response(request: CreateFileRequestSchema, response: CreateFileResponseSchema):
+def assert_create_file_response(
+    request: CreateFileRequestSchema, response: CreateFileResponseSchema
+):
     """
     Проверяет, что ответ на создание файла соответствует запросу.
 
@@ -16,12 +29,14 @@ def assert_create_file_response(request: CreateFileRequestSchema, response: Crea
     :raises AssertionError: Если хотя бы одно поле не совпадает.
     """
     # Формируем ожидаемую ссылку на загруженный файл
-    expected_url = f"http://localhost:8000/static/{request.directory}/{request.filename}"
+    expected_url = (
+        f"http://localhost:8000/static/{request.directory}/{request.filename}"
+    )
 
     assert_equal(str(response.file.url), expected_url, "url")
     assert_equal(response.file.filename, request.filename, "filename")
     assert_equal(response.file.directory, request.directory, "directory")
-    
+
 
 def assert_file(actual: FileSchema, expected: FileSchema):
     """
@@ -38,8 +53,8 @@ def assert_file(actual: FileSchema, expected: FileSchema):
 
 
 def assert_get_file_response(
-        get_file_response: GetFileResponseSchema,
-        create_file_response: CreateFileResponseSchema
+    get_file_response: GetFileResponseSchema,
+    create_file_response: CreateFileResponseSchema,
 ):
     """
     Проверяет, что ответ на получение файла соответствует ответу на его создание.
@@ -54,14 +69,17 @@ def assert_get_file_response(
 def assert_file_is_accessible(url: str):
     """
     Проверяет, что файл доступен по указанному URL.
-    
+
     :param url: Ссылка на файл.
     :raises AssertionError: Если файл не доступен.
     """
     response = httpx.get(url)
     assert response.status_code == 200, f"Файл недоступен по URL: {url}"
 
-def assert_create_file_with_empty_filename_response(actual: ValidationErrorResponseSchema):
+
+def assert_create_file_with_empty_filename_response(
+    actual: ValidationErrorResponseSchema,
+):
     """
     Проверяет, что ответ на создание файла с пустым именем файла соответствует ожидаемой валидационной ошибке.
 
@@ -73,16 +91,23 @@ def assert_create_file_with_empty_filename_response(actual: ValidationErrorRespo
             ValidationErrorSchema(
                 type="string_too_short",  # Тип ошибки, связанной с слишком короткой строкой.
                 input="",  # Пустое имя файла.
-                context={"min_length": 1},  # Минимальная длина строки должна быть 1 символ.
+                context={
+                    "min_length": 1
+                },  # Минимальная длина строки должна быть 1 символ.
                 message="String should have at least 1 character",  # Сообщение об ошибке.
-                location=["body", "filename"]  # Ошибка возникает в теле запроса, поле "filename".
+                location=[
+                    "body",
+                    "filename",
+                ],  # Ошибка возникает в теле запроса, поле "filename".
             )
         ]
     )
     assert_validation_error_response(actual, expected)
 
 
-def assert_create_file_with_empty_directory_response(actual: ValidationErrorResponseSchema):
+def assert_create_file_with_empty_directory_response(
+    actual: ValidationErrorResponseSchema,
+):
     """
     Проверяет, что ответ на создание файла с пустым значением директории соответствует ожидаемой валидационной ошибке.
 
@@ -94,9 +119,14 @@ def assert_create_file_with_empty_directory_response(actual: ValidationErrorResp
             ValidationErrorSchema(
                 type="string_too_short",  # Тип ошибки, связанной с слишком короткой строкой.
                 input="",  # Пустая директория.
-                context={"min_length": 1},  # Минимальная длина строки должна быть 1 символ.
+                context={
+                    "min_length": 1
+                },  # Минимальная длина строки должна быть 1 символ.
                 message="String should have at least 1 character",  # Сообщение об ошибке.
-                location=["body", "directory"]  # Ошибка возникает в теле запроса, поле "directory".
+                location=[
+                    "body",
+                    "directory",
+                ],  # Ошибка возникает в теле запроса, поле "directory".
             )
         ]
     )
@@ -116,7 +146,9 @@ def assert_file_not_found_response(actual: InternalErrorResponseSchema):
     assert_internal_error_response(actual, expected)
 
 
-def assert_get_file_with_incorrect_file_id_response(actual: ValidationErrorResponseSchema):
+def assert_get_file_with_incorrect_file_id_response(
+    actual: ValidationErrorResponseSchema,
+):
     """
     Проверяет, что ответ на получение файла с некорректным значением file_id, соответствует ожидаемой валидационной ошибке.
 
@@ -128,9 +160,11 @@ def assert_get_file_with_incorrect_file_id_response(actual: ValidationErrorRespo
             ValidationErrorSchema(
                 type="uuid_parsing",
                 input="incorrect-file-id",
-                context={"error": "invalid character: expected an optional prefix of `urn:uuid:` followed by [0-9a-fA-F-], found `i` at 1"},
+                context={
+                    "error": "invalid character: expected an optional prefix of `urn:uuid:` followed by [0-9a-fA-F-], found `i` at 1"
+                },
                 message="Input should be a valid UUID, invalid character: expected an optional prefix of `urn:uuid:` followed by [0-9a-fA-F-], found `i` at 1",
-                location=["path", "file_id"]
+                location=["path", "file_id"],
             )
         ]
     )

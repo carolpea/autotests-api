@@ -2,15 +2,18 @@ from httpx import Response
 
 from clients.api_client import APIClient
 from clients.courses.courses_schema import (
-    GetCoursesQuerySchema,
-    GetCoursesResponseSchema,
-    GetCourseResponseSchema,
     CreateCourseRequestSchema,
     CreateCourseResponseSchema,
+    GetCourseResponseSchema,
+    GetCoursesQuerySchema,
+    GetCoursesResponseSchema,
     UpdateCourseRequestSchema,
-    UpdateCourseResponseSchema
+    UpdateCourseResponseSchema,
 )
-from clients.private_http_builder import AuthenticationUserSchema, get_private_http_client
+from clients.private_http_builder import (
+    AuthenticationUserSchema,
+    get_private_http_client,
+)
 
 
 class CoursesClient(APIClient):
@@ -46,7 +49,9 @@ class CoursesClient(APIClient):
         """
         return self.post("/api/v1/courses", json=request.model_dump(by_alias=True))
 
-    def update_course_api(self, course_id: str, request: UpdateCourseRequestSchema) -> Response:
+    def update_course_api(
+        self, course_id: str, request: UpdateCourseRequestSchema
+    ) -> Response:
         """
         Метод обновления курса.
 
@@ -54,7 +59,10 @@ class CoursesClient(APIClient):
         :param request: Модель с title, maxScore, minScore, description, estimatedTime.
         :return: Ответ от сервера в виде объекта httpx.Response
         """
-        return self.patch(f"/api/v1/courses/{course_id}", json=request.model_dump(by_alias=True, exclude_unset=True))
+        return self.patch(
+            f"/api/v1/courses/{course_id}",
+            json=request.model_dump(by_alias=True, exclude_none=True),
+        )
 
     def delete_course_api(self, course_id: str) -> Response:
         """
@@ -85,7 +93,9 @@ class CoursesClient(APIClient):
         response = self.get_course_api(course_id)
         return GetCourseResponseSchema.model_validate_json(response.text)
 
-    def create_course(self, request: CreateCourseRequestSchema) -> CreateCourseResponseSchema:
+    def create_course(
+        self, request: CreateCourseRequestSchema
+    ) -> CreateCourseResponseSchema:
         """
         Метод создания курса.
 
@@ -95,7 +105,9 @@ class CoursesClient(APIClient):
         response = self.create_course_api(request)
         return CreateCourseResponseSchema.model_validate_json(response.text)
 
-    def update_course(self, course_id: str, request: UpdateCourseRequestSchema) -> UpdateCourseResponseSchema:
+    def update_course(
+        self, course_id: str, request: UpdateCourseRequestSchema
+    ) -> UpdateCourseResponseSchema:
         """
         Метод обновления курса.
 

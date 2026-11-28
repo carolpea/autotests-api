@@ -1,12 +1,10 @@
 import httpx
 
+login_payload = {"email": "kudra@example.com", "password": "Test123"}
 
-login_payload = {
-    "email": "kudra@example.com",
-    "password": "Test123"
-}
-
-login_response = httpx.post("http://localhost:8000/api/v1/authentication/login", json=login_payload)
+login_response = httpx.post(
+    "http://localhost:8000/api/v1/authentication/login", json=login_payload
+)
 
 login_response_data = login_response.json()
 print(login_response.status_code)

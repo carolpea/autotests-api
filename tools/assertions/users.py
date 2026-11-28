@@ -7,7 +7,9 @@ from clients.users.users_schema import (
 from tools.assertions.base import assert_equal
 
 
-def assert_create_user_response(request: CreateUserRequestSchema, response: CreateUserResponseSchema):
+def assert_create_user_response(
+    request: CreateUserRequestSchema, response: CreateUserResponseSchema
+):
     """
     Проверяет, что ответ на создание пользователя соответствует запросу.
 
@@ -37,8 +39,8 @@ def assert_user(actual: UserSchema, expected: UserSchema):
 
 
 def assert_get_user_response(
-        get_user_response: GetUserResponseSchema,
-        create_user_response: CreateUserResponseSchema
+    get_user_response: GetUserResponseSchema,
+    create_user_response: CreateUserResponseSchema,
 ):
     """
     Проверяет, что данные пользователя при создании и при запросе совпадают.
@@ -48,4 +50,3 @@ def assert_get_user_response(
     :raises AssertionError: Если данные пользователя не совпадают.
     """
     assert_user(get_user_response.user, create_user_response.user)
-    

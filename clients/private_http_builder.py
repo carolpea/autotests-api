@@ -1,4 +1,4 @@
-from functools import lru_cache  # Импортируем функцию для кеширования
+from functools import cache  # Импортируем функцию для кеширования
 
 from httpx import Client
 from pydantic import BaseModel
@@ -12,7 +12,7 @@ class AuthenticationUserSchema(BaseModel, frozen=True):  # Добавили па
     password: str
 
 
-@lru_cache(maxsize=None)  # Кешируем возвращаемое значение
+@cache  # Кешируем возвращаемое значение
 def get_private_http_client(user: AuthenticationUserSchema) -> Client:
     authentication_client = get_authentication_client()
 
@@ -22,5 +22,5 @@ def get_private_http_client(user: AuthenticationUserSchema) -> Client:
     return Client(
         timeout=100,
         base_url="http://localhost:8000",
-        headers={"Authorization": f"Bearer {login_response.token.access_token}"}
+        headers={"Authorization": f"Bearer {login_response.token.access_token}"},
     )

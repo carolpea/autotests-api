@@ -1,12 +1,17 @@
 from httpx import Response
 
 from clients.api_client import APIClient
+
 # Добавили импорт моделей
-from clients.authentication.authentication_schema import LoginRequestSchema, RefreshRequestSchema, LoginResponseSchema
+from clients.authentication.authentication_schema import (
+    LoginRequestSchema,
+    LoginResponseSchema,
+    RefreshRequestSchema,
+)
 from clients.public_http_builder import get_public_http_client
 
-
 # Старые модели с использованием TypedDict были удалены
+
 
 class AuthenticationClient(APIClient):
     """
@@ -24,7 +29,7 @@ class AuthenticationClient(APIClient):
         return self.post(
             "/api/v1/authentication/login",
             # Сериализуем модель в словарь с использованием alias
-            json=request.model_dump(by_alias=True)
+            json=request.model_dump(by_alias=True),
         )
 
     # Теперь используем pydantic-модель для аннотации
@@ -38,7 +43,7 @@ class AuthenticationClient(APIClient):
         return self.post(
             "/api/v1/authentication/refresh",
             # Сериализуем модель в словарь с использованием alias
-            json=request.model_dump(by_alias=True)
+            json=request.model_dump(by_alias=True),
         )
 
     # Теперь используем pydantic-модель для аннотации

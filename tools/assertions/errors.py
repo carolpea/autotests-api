@@ -1,8 +1,14 @@
-from clients.errors_schema import ValidationErrorSchema, ValidationErrorResponseSchema, InternalErrorResponseSchema
+from clients.errors_schema import (
+    InternalErrorResponseSchema,
+    ValidationErrorResponseSchema,
+    ValidationErrorSchema,
+)
 from tools.assertions.base import assert_equal, assert_length
 
 
-def assert_validation_error(actual: ValidationErrorSchema, expected: ValidationErrorSchema):
+def assert_validation_error(
+    actual: ValidationErrorSchema, expected: ValidationErrorSchema
+):
     """
     Проверяет, что объект ошибки валидации соответствует ожидаемому значению.
 
@@ -18,8 +24,7 @@ def assert_validation_error(actual: ValidationErrorSchema, expected: ValidationE
 
 
 def assert_validation_error_response(
-        actual: ValidationErrorResponseSchema,
-        expected: ValidationErrorResponseSchema
+    actual: ValidationErrorResponseSchema, expected: ValidationErrorResponseSchema
 ):
     """
     Проверяет, что объект ответа API с ошибками валидации (`ValidationErrorResponseSchema`)
@@ -36,8 +41,7 @@ def assert_validation_error_response(
 
 
 def assert_internal_error_response(
-        actual: InternalErrorResponseSchema,
-        expected: InternalErrorResponseSchema
+    actual: InternalErrorResponseSchema, expected: InternalErrorResponseSchema
 ):
     """
     Функция для проверки внутренней ошибки. Например, ошибки 404 (File not found).

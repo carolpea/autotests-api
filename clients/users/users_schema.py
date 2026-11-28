@@ -1,4 +1,5 @@
-from pydantic import BaseModel, Field, EmailStr, ConfigDict
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
 from tools.fakers import fake
 
 
@@ -6,6 +7,7 @@ class UserSchema(BaseModel):
     """
     Описание структуры пользователя.
     """
+
     model_config = ConfigDict(populate_by_name=True)
 
     id: str
@@ -19,6 +21,7 @@ class CreateUserRequestSchema(BaseModel):
     """
     Описание структуры запроса на создание пользователя.
     """
+
     model_config = ConfigDict(populate_by_name=True)
 
     email: EmailStr = Field(default_factory=fake.email)
@@ -32,6 +35,7 @@ class CreateUserResponseSchema(BaseModel):
     """
     Описание структуры ответа создания пользователя.
     """
+
     user: UserSchema
 
 
@@ -39,6 +43,7 @@ class UpdateUserRequestSchema(BaseModel):
     """
     Описание структуры запроса на обновление пользователя.
     """
+
     model_config = ConfigDict(populate_by_name=True)
 
     email: EmailStr | None
@@ -51,6 +56,7 @@ class UpdateUserResponseSchema(BaseModel):
     """
     Описание структуры ответа обновления пользователя.
     """
+
     user: UserSchema
 
 
@@ -58,5 +64,5 @@ class GetUserResponseSchema(BaseModel):
     """
     Описание структуры ответа получения пользователя.
     """
+
     user: UserSchema
-    

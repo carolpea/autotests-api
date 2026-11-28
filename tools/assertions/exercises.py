@@ -1,14 +1,19 @@
 from clients.errors_schema import InternalErrorResponseSchema
-from clients.exercises.exercises_schema import CreateExerciseRequestSchema, CreateExerciseResponseSchema, \
-ExerciseSchema, GetExerciseResponseSchema, UpdateExerciseRequestSchema, UpdateExerciseResponseSchema, \
-GetExercisesResponseSchema
-from tools.assertions.errors import assert_internal_error_response
+from clients.exercises.exercises_schema import (
+    CreateExerciseRequestSchema,
+    CreateExerciseResponseSchema,
+    ExerciseSchema,
+    GetExerciseResponseSchema,
+    GetExercisesResponseSchema,
+    UpdateExerciseRequestSchema,
+    UpdateExerciseResponseSchema,
+)
 from tools.assertions.base import assert_equal, assert_length
+from tools.assertions.errors import assert_internal_error_response
 
 
 def assert_create_exercise_response(
-        request: CreateExerciseRequestSchema,
-        response: CreateExerciseResponseSchema
+    request: CreateExerciseRequestSchema, response: CreateExerciseResponseSchema
 ):
     """
     Проверяет, что ответ на создание задания соответствует данным из запроса.
@@ -23,8 +28,10 @@ def assert_create_exercise_response(
     assert_equal(response.exercise.min_score, request.min_score, "min_score")
     assert_equal(response.exercise.order_index, request.order_index, "order_index")
     assert_equal(response.exercise.description, request.description, "description")
-    assert_equal(response.exercise.estimated_time, request.estimated_time, "estimated_time")
-    
+    assert_equal(
+        response.exercise.estimated_time, request.estimated_time, "estimated_time"
+    )
+
 
 def assert_exercise(actual: ExerciseSchema, expected: ExerciseSchema):
     """
@@ -46,7 +53,7 @@ def assert_exercise(actual: ExerciseSchema, expected: ExerciseSchema):
 
 def assert_get_exercise_response(
     get_exercise_response: GetExerciseResponseSchema,
-    create_exercise_response: CreateExerciseResponseSchema
+    create_exercise_response: CreateExerciseResponseSchema,
 ):
     """
     Проверяет, что ответ на получение задания соответствует ответу на его создание.
@@ -59,8 +66,7 @@ def assert_get_exercise_response(
 
 
 def assert_update_exercise_response(
-    request: UpdateExerciseRequestSchema,
-    response: UpdateExerciseResponseSchema
+    request: UpdateExerciseRequestSchema, response: UpdateExerciseResponseSchema
 ):
     """
     Проверяет, что ответ на обновление задания соответствует данным из запроса.
@@ -72,9 +78,11 @@ def assert_update_exercise_response(
     assert_equal(response.exercise.title, request.title, "title")
     assert_equal(response.exercise.max_score, request.max_score, "max_score")
     assert_equal(response.exercise.min_score, request.min_score, "min_score")
-    assert_equal(response.exercise.min_score, request.min_score, "min_score")
+    assert_equal(response.exercise.description, request.description, "description")
     assert_equal(response.exercise.order_index, request.order_index, "order_index")
-    assert_equal(response.exercise.estimated_time, request.estimated_time, "estimated_time")
+    assert_equal(
+        response.exercise.estimated_time, request.estimated_time, "estimated_time"
+    )
 
 
 def assert_exercise_not_found_response(actual: InternalErrorResponseSchema):
@@ -89,8 +97,8 @@ def assert_exercise_not_found_response(actual: InternalErrorResponseSchema):
 
 
 def assert_get_exercises_response(
-        get_exercises_response: GetExercisesResponseSchema,
-        create_exercise_responses: list[CreateExerciseResponseSchema]
+    get_exercises_response: GetExercisesResponseSchema,
+    create_exercise_responses: list[CreateExerciseResponseSchema],
 ):
     """
     Проверяет, что ответ на получение списка заданий соответствует ответам на их создание.
@@ -99,7 +107,11 @@ def assert_get_exercises_response(
     :param create_exercise_responses: Список API ответов при создании заданий.
     :raises AssertionError: Если данные заданий не совпадают.
     """
-    assert_length(get_exercises_response.exercises, create_exercise_responses, "exercises")
+    assert_length(
+        get_exercises_response.exercises, create_exercise_responses, "exercises"
+    )
 
     for index, create_exercise_response in enumerate(create_exercise_responses):
-        assert_exercise(get_exercises_response.exercises[index], create_exercise_response.exercise)
+        assert_exercise(
+            get_exercises_response.exercises[index], create_exercise_response.exercise
+        )
